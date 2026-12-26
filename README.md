@@ -2,8 +2,10 @@
 
 Web de IsoDromo y sus carreras. HTML, CSS y JavaScript sin dependencias: se publica tal cual con GitHub Pages.
 
-- `index.html`: portada de la organización.
-- `el-altet/`: El Altet Backyard Ultra. La portada no la enlaza: se entra con su enlace directo.
+- `index.html`: portada con el vídeo.
+- `como-funciona.html`, `calculadora.html`, `que-llevar.html`, `dudas.html`: páginas generales.
+- `carreras.html`: lista de ediciones.
+- `el-altet/`: página de la edición e inscripción. El resto de archivos de la carpeta solo redirigen enlaces antiguos; `reglas.html` se usa en el formulario de Google.
 - `css/`, `js/`, `img/`: compartidos por todas las páginas.
 - `video/`: fondo de la portada, uno para ordenador y otro recortado para móvil. Si los cambias, cambia también las imágenes fijas `img/video-ancho.jpg` e `img/video-movil.jpg`.
 
@@ -14,13 +16,15 @@ Settings > Pages > Deploy from a branch > `main` y carpeta `/ (root)`.
 ## Qué cambiar y dónde
 
 - **Formulario, WhatsApp, precio y enlace de cobro:** constantes `FORM_GOOGLE`, `TELEFONO`, `PRECIO` y `ENLACE_COBRO` en `js/web.js`.
-- **Precio en los textos:** busca `8 €` en `el-altet/inscripcion.html` y `el-altet/dudas.html`.
-- **Fecha:** busca `Fecha por confirmar` en `el-altet/index.html`.
-- **Menú de la carrera:** está repetido en cada página de `el-altet/`.
+- **Precio:** busca `8 €` en `carreras.html`, `dudas.html` y en `el-altet/` (`index.html` e `inscripcion.html`).
+- **Fecha:** busca `Por confirmar` en `carreras.html` y `el-altet/index.html`.
+- **Menú:** está repetido en cada página.
 - **Colores:** primera línea de `css/web.css`.
 
 ## Añadir otra carrera
 
-Crea una carpeta con sus páginas (puedes copiar `el-altet/`) y, si quieres anunciarla en la portada, añade una sección `band prox` con su `<article>` (los estilos siguen en `css/web.css`; hay un ejemplo en la primera versión de `index.html` en el historial). El recorrido, los datos del formulario y el cobro de `js/web.js` son hoy los de El Altet: sepáralos por carrera antes de reutilizarlos.
+1. Copia `el-altet/index.html` e `inscripcion.html` a una carpeta nueva y cambia los datos y el cartel.
+2. En `carreras.html`, duplica el bloque `<a class="ed">`.
+3. El perfil del recorrido, el formulario y el cobro de `js/web.js` son los de El Altet: sepáralos por carrera antes de reutilizarlos. El botón «Inscribirse» del menú también lleva a El Altet.
 
 No subas aquí la dirección de la base, el GPX ni la lista de inscritos: el repositorio es público.
