@@ -1,6 +1,6 @@
-# IsoHipsa
+# IsoDromo
 
-Web de IsoHipsa y sus carreras. HTML, CSS y JavaScript sin dependencias: se publica tal cual con GitHub Pages.
+Web de IsoDromo y sus carreras. HTML, CSS y JavaScript sin dependencias: se publica tal cual con GitHub Pages.
 
 - `index.html`: portada de la organización.
 - `el-altet/`: El Altet Backyard Ultra. La portada no la enlaza: se entra con su enlace directo.
