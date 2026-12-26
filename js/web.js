@@ -20,9 +20,11 @@ const ENLACE_COBRO=''; // enlace https:// de cobro (Stripe, SumUp...). Vacío: p
 const PRECIO='8 €';     // p. ej. '12 €'
 const FORM_GOOGLE='https://docs.google.com/forms/d/e/1FAIpQLSexl_oWJYuqKNPlf1QIieqW-0khJP-AxifxwXvhlEe3BD_A8g/viewform'; // enlace para compartir del formulario de Google. Si se rellena, sustituye al de la web
 const menu=$('menu'),mb=$('mb'),cerrar=()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+if(mb){
 mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',menu.classList.toggle('open')));
 addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 menu.addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});
+}
 if($('alta')){
 if(FORM_GOOGLE.startsWith('https://')){$('alta').hidden=true;$('gform').href=FORM_GOOGLE;$('gform').hidden=false;$('intro').textContent='Rellena el formulario. Es gratis; la plaza llega cuando te la confirmen.'}
 $('alta').addEventListener('submit',e=>{e.preventDefault();
