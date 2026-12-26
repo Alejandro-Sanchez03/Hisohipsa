@@ -4,6 +4,7 @@ Web de IsoDromo y sus carreras. HTML, CSS y JavaScript sin dependencias: se publ
 
 - `index.html`: portada con el vídeo.
 - `como-funciona.html`, `calculadora.html`, `que-llevar.html`, `dudas.html`: páginas generales.
+- `reglamento.html` y `docs/reglamento-el-altet.pdf`: el mismo texto en web y en PDF. Si cambias uno, cambia el otro.
 - `carreras.html`: lista de ediciones.
 - `el-altet/`: página de la edición e inscripción. El resto de archivos de la carpeta solo redirigen enlaces antiguos; `reglas.html` se usa en el formulario de Google.
 - `css/`, `js/`, `img/`: compartidos por todas las páginas.
