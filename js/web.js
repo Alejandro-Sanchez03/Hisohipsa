@@ -17,7 +17,7 @@ const svg=$('perfil'),draw=()=>{
 // --- Datos por rellenar cuando estén decididos ---
 const TELEFONO='';   // WhatsApp de la organización con prefijo y sin espacios, p. ej. 34XXXXXXXXX
 const ENLACE_COBRO=''; // enlace https:// de cobro (Stripe, SumUp...). Vacío: pago cerrado
-const PRECIO='';     // p. ej. '12 €'
+const PRECIO='8 €';     // p. ej. '12 €'
 const FORM_GOOGLE='https://docs.google.com/forms/d/e/1FAIpQLSexl_oWJYuqKNPlf1QIieqW-0khJP-AxifxwXvhlEe3BD_A8g/viewform'; // enlace para compartir del formulario de Google. Si se rellena, sustituye al de la web
 const menu=$('menu'),mb=$('mb'),cerrar=()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded','false')};
 mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',menu.classList.toggle('open')));

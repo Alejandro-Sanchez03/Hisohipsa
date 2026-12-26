@@ -13,6 +13,7 @@ Settings > Pages > Deploy from a branch > `main` y carpeta `/ (root)`.
 ## Qué cambiar y dónde
 
 - **Formulario, WhatsApp, precio y enlace de cobro:** constantes `FORM_GOOGLE`, `TELEFONO`, `PRECIO` y `ENLACE_COBRO` en `js/web.js`.
+- **Precio en los textos:** busca `8 €` en `el-altet/inscripcion.html` y `el-altet/dudas.html`.
 - **Fecha:** busca `Fecha por confirmar` en `el-altet/index.html`.
 - **Menú de la carrera:** está repetido en cada página de `el-altet/`.
 - **Colores:** primera línea de `css/web.css`.
