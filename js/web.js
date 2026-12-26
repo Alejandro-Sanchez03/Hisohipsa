@@ -33,19 +33,14 @@ $('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 if(ENLACE_COBRO.startsWith('https://')){$('irp').href=ENLACE_COBRO;$('irp').hidden=false;$('estado').textContent=(PRECIO?'Precio: '+PRECIO+'. ':'')+'Paga solo si ya te han confirmado la plaza.'}
 }
 if(svg)new ResizeObserver(draw).observe(svg);
-// Vídeo de la portada: arranca solo. Si el móvil lo impide (bajo consumo), lo hace al primer toque
+// Vídeo de la portada: arranca solo y no para. Si el móvil lo impide (bajo consumo), empieza al primer toque
 const vid=$('fondo');
 if(vid){
-  const bt=$('pausa');let parado=false;
-  const pon=()=>{if(!parado&&vid.paused)vid.play().catch(()=>{})};
+  const pon=()=>{if(vid.paused&&!document.hidden)vid.play().catch(()=>{})};
   vid.muted=true;vid.autoplay=true;
   vid.src=matchMedia('(max-width:760px)').matches?vid.dataset.movil:vid.dataset.ancho;
-  vid.addEventListener('playing',()=>{vid.classList.add('on');bt.textContent='Pausar vídeo'});
-  vid.addEventListener('pause',()=>{bt.textContent='Reproducir vídeo'});
-  vid.addEventListener('canplay',pon);
-  bt.addEventListener('click',()=>{parado=!vid.paused;parado?vid.pause():pon()});
-  for(const t of ['touchend','click','keydown'])document.addEventListener(t,e=>{if(!bt.contains(e.target))pon()});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pon()});
-  addEventListener('pageshow',pon);
-  bt.textContent='Reproducir vídeo';bt.hidden=false;pon();
+  vid.addEventListener('playing',()=>vid.classList.add('on'));
+  for(const t of ['canplay','pause'])vid.addEventListener(t,pon);
+  for(const t of ['touchend','click','keydown','visibilitychange'])document.addEventListener(t,pon);
+  addEventListener('pageshow',pon);pon();
 }
