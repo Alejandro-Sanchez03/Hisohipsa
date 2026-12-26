@@ -33,3 +33,13 @@ $('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 if(ENLACE_COBRO.startsWith('https://')){$('irp').href=ENLACE_COBRO;$('irp').hidden=false;$('estado').textContent=(PRECIO?'Precio: '+PRECIO+'. ':'')+'Paga solo si ya te han confirmado la plaza.'}
 }
 if(svg)new ResizeObserver(draw).observe(svg);
+// Vídeo de la portada: sin él (ahorro de datos, animaciones reducidas) queda la imagen fija
+const vid=$('fondo');
+if(vid){
+  const bt=$('pausa'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+  const pon=()=>{if(!vid.src)vid.src=matchMedia('(max-width:760px)').matches?vid.dataset.movil:vid.dataset.ancho;vid.play().catch(()=>{})};
+  vid.addEventListener('playing',()=>{vid.classList.add('on');bt.textContent='Pausar vídeo'});
+  vid.addEventListener('pause',()=>{bt.textContent='Reproducir vídeo'});
+  bt.addEventListener('click',()=>vid.paused?pon():vid.pause());
+  bt.textContent='Reproducir vídeo';bt.hidden=false;if(!quieto)pon();
+}

@@ -5,6 +5,7 @@ Web de IsoHipsa y sus carreras. HTML, CSS y JavaScript sin dependencias: se publ
 - `index.html`: portada de la organización.
 - `el-altet/`: El Altet Backyard Ultra. La portada no la enlaza: se entra con su enlace directo.
 - `css/`, `js/`, `img/`: compartidos por todas las páginas.
+- `video/`: fondo de la portada, uno para ordenador y otro recortado para móvil. Si los cambias, cambia también las imágenes fijas `img/video-ancho.jpg` e `img/video-movil.jpg`.
 
 ## Publicar
 
