@@ -8,7 +8,8 @@ Web de IsoDromo y sus carreras. HTML, CSS y JavaScript sin dependencias: se publ
 - `carreras.html`: lista de ediciones.
 - `el-altet/`: página de la edición e inscripción. El resto de archivos de la carpeta solo redirigen enlaces antiguos; `reglas.html` se usa en el formulario de Google.
 - `css/`, `js/`, `img/`: compartidos por todas las páginas.
-- `video/`: fondo de la portada, uno para ordenador y otro recortado para móvil. Si los cambias, cambia también las imágenes fijas `img/video-ancho.jpg` e `img/video-movil.jpg`.
+- `audio/portada.mp3`: música original de la portada, ajustada a los 15,8 s del vídeo. Lleva 1 s de margen a cada lado: no la recortes.
+- `video/`: fondo de la portada, uno para ordenador y otro vertical para móvil. Si los cambias, cambia también las imágenes fijas `img/video-ancho.jpg` e `img/video-movil.jpg`.
 
 ## Publicar
 

@@ -98,3 +98,7 @@ body{min-height:100svh;display:flex;flex-direction:column}main{flex:1;display:fl
 .arts{columns:2;column-gap:clamp(32px,6vw,80px);margin-top:44px}.arts article{break-inside:avoid;margin-bottom:32px}.arts h2{font:700 21px/1.25 Barlow,Arial,sans-serif;margin-bottom:8px}
 .arts p{margin-bottom:8px}.arts p b{margin-right:4px}.arts ul{margin:0 0 8px;padding-left:24px}.reg :focus-visible{outline-color:var(--red)}
 @media(max-width:860px){.arts{columns:1}}
+
+/* Música de la portada: icono discreto */
+#son{position:absolute;z-index:2;right:max(5vw,20px);bottom:16px;width:44px;height:44px;padding:0;display:grid;place-items:center;color:#fff;background:none;border:0;border-radius:50%;opacity:.6;cursor:pointer}#son:hover,#son:focus-visible{opacity:1;background:#ffffff1f}
+#son .si,#son.on .no{display:none}#son.on .si{display:inline}

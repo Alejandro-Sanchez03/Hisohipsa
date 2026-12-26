@@ -46,3 +46,39 @@ if(vid){
   for(const t of ['touchend','click','keydown','visibilitychange'])document.addEventListener(t,pon);
   addEventListener('pageshow',pon);pon();
 }
+// Música de la portada. Suena al entrar si el navegador lo permite; si no, con el primer toque, clic o tecla.
+// El icono la calla y se recuerda para la próxima visita.
+// El mp3 lleva 1 s de margen a cada lado: el bucle va del segundo 1 al 64,2 y dura 4 pases del vídeo
+const son=$('son'),AC=window.AudioContext||window.webkitAudioContext;
+if(son&&vid&&AC){
+  const V=15.8,T=63.2,ctx=new AC(),gan=ctx.createGain();gan.gain.value=0;gan.connect(ctx.destination);
+  let buf,fte,ini=0,on=false,carga=null,ant=0,quiere=true;
+  try{quiere=localStorage.getItem('musica')!=='no'}catch{}
+  const pinta=()=>{son.classList.toggle('on',on);son.setAttribute('aria-label',on?'Quitar música':'Poner música')};
+  const pos=()=>(ctx.currentTime-ini)%T;
+  const toca=p=>{ // empieza en el punto p y funde con lo que sonaba
+    const t=ctx.currentTime,g=ctx.createGain(),s=ctx.createBufferSource();
+    s.buffer=buf;s.loop=true;s.loopStart=1;s.loopEnd=1+T;s.connect(g).connect(gan);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.12);s.start(t,1+p);
+    if(fte){fte.g.gain.setValueAtTime(1,t);fte.g.gain.linearRampToValueAtTime(0,t+.12);fte.s.stop(t+.2)}
+    fte={s,g};ini=t-p;
+  };
+  const baja=()=>carga||(carga=fetch('audio/portada.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((s,n)=>ctx.decodeAudioData(a,s,n))).then(b=>{buf=b;suena()}).catch(()=>{carga=null}));
+  const suena=()=>{
+    if(!quiere||on||!buf||ctx.state!=='running')return;
+    on=true;pinta();gan.gain.cancelScheduledValues(ctx.currentTime);gan.gain.setTargetAtTime(.8,ctx.currentTime,.3);toca(vid.currentTime%V);
+  };
+  const intenta=()=>{if(!quiere||document.hidden)return;baja();if(ctx.state!=='running')ctx.resume().catch(()=>{});suena()};
+  const calla=()=>{on=false;gan.gain.cancelScheduledValues(ctx.currentTime);gan.gain.setTargetAtTime(0,ctx.currentTime,.08);const f=fte;fte=null;if(f)f.s.stop(ctx.currentTime+.5);pinta()};
+  ctx.addEventListener('statechange',suena);
+  son.addEventListener('click',()=>{quiere=!on;try{localStorage.setItem('musica',quiere?'si':'no')}catch{}quiere?intenta():calla()});
+  for(const t of ['touchend','click','keydown'])document.addEventListener(t,e=>{if(!e.target.closest?.('#son,a'))intenta()});
+  document.addEventListener('visibilitychange',()=>{document.hidden?ctx.suspend():intenta()});
+  vid.addEventListener('timeupdate',()=>{ // al repetirse el vídeo, corrige si se ha separado de la música
+    const v=vid.currentTime,vuelta=v<ant;ant=v;
+    if(!on||!fte||!vuelta||vid.paused)return;
+    const p=pos();let d=(v-p%V+V)%V;if(d>V/2)d-=V;
+    if(Math.abs(d)>.15)toca((p+d+T)%T);
+  });
+  son.hidden=false;pinta();intenta();
+}
