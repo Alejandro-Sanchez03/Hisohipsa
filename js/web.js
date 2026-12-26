@@ -51,8 +51,8 @@ if(vid){
 // El mp3 lleva 1 s de margen a cada lado: el bucle va del segundo 1 al 64,2 y dura 4 pases del vídeo
 const son=$('son'),AC=window.AudioContext||window.webkitAudioContext;
 if(son&&vid&&AC){
-  const V=15.8,T=63.2,ctx=new AC(),gan=ctx.createGain();gan.gain.value=0;gan.connect(ctx.destination);
-  let buf,fte,ini=0,on=false,carga=null,ant=0,quiere=true;
+  const V=15.8,T=63.2,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  let ctx,gan,nuevo=false,buf,fte,ini=0,on=false,carga=null,ant=0,quiere=true;
   try{quiere=localStorage.getItem('musica')!=='no'}catch{}
   const pinta=()=>{son.classList.toggle('on',on);son.setAttribute('aria-label',on?'Quitar música':'Poner música')};
   const pos=()=>(ctx.currentTime-ini)%T;
@@ -63,16 +63,25 @@ if(son&&vid&&AC){
     if(fte){fte.g.gain.setValueAtTime(1,t);fte.g.gain.linearRampToValueAtTime(0,t+.12);fte.s.stop(t+.2)}
     fte={s,g};ini=t-p;
   };
-  const baja=()=>carga||(carga=fetch('audio/portada.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((s,n)=>ctx.decodeAudioData(a,s,n))).then(b=>{buf=b;suena()}).catch(()=>{carga=null}));
+  const baja=()=>carga||(carga=fetch('audio/portada.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((s,n)=>new OC(2,1,44100).decodeAudioData(a,s,n))).then(b=>{buf=b;suena()}).catch(()=>{carga=null}));
   const suena=()=>{
     if(!quiere||on||!buf||ctx.state!=='running')return;
     on=true;pinta();gan.gain.cancelScheduledValues(ctx.currentTime);gan.gain.setTargetAtTime(.8,ctx.currentTime,.3);toca(vid.currentTime%V);
   };
-  const intenta=()=>{if(!quiere||document.hidden)return;baja();if(ctx.state!=='running')ctx.resume().catch(()=>{});suena()};
-  const calla=()=>{on=false;gan.gain.cancelScheduledValues(ctx.currentTime);gan.gain.setTargetAtTime(0,ctx.currentTime,.08);const f=fte;fte=null;if(f)f.s.stop(ctx.currentTime+.5);pinta()};
-  ctx.addEventListener('statechange',suena);
-  son.addEventListener('click',()=>{quiere=!on;try{localStorage.setItem('musica',quiere?'si':'no')}catch{}quiere?intenta():calla()});
-  for(const t of ['touchend','click','keydown'])document.addEventListener(t,e=>{if(!e.target.closest?.('#son,a'))intenta()});
+  const crea=()=>{ctx=new AC();gan=ctx.createGain();gan.gain.value=0;gan.connect(ctx.destination);ctx.addEventListener('statechange',suena)};
+  const sesion=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}}; // iPhone: 'playback' suena aunque esté en silencio
+  const intenta=toque=>{
+    if(!quiere||document.hidden)return;
+    baja();if(toque)sesion('playback');
+    if(ctx.state!=='running'){
+      if(toque&&!nuevo&&navigator.userActivation?.isActive!==false){nuevo=true;const v=ctx;crea();v.close().catch(()=>{})} // iPhone: más fiable si se crea durante el toque
+      ctx.resume().catch(()=>{});
+    }
+    suena();
+  };
+  const calla=()=>{on=false;gan.gain.cancelScheduledValues(ctx.currentTime);gan.gain.setTargetAtTime(0,ctx.currentTime,.08);const f=fte;fte=null;if(f)f.s.stop(ctx.currentTime+.5);pinta();sesion('auto')};
+  son.addEventListener('click',()=>{quiere=!on;try{localStorage.setItem('musica',quiere?'si':'no')}catch{}quiere?intenta(true):calla()});
+  for(const t of ['touchend','click','keydown'])document.addEventListener(t,e=>{if(!e.target.closest?.('#son,a'))intenta(true)});
   document.addEventListener('visibilitychange',()=>{document.hidden?ctx.suspend():intenta()});
   vid.addEventListener('timeupdate',()=>{ // al repetirse el vídeo, corrige si se ha separado de la música
     const v=vid.currentTime,vuelta=v<ant;ant=v;
@@ -80,5 +89,5 @@ if(son&&vid&&AC){
     const p=pos();let d=(v-p%V+V)%V;if(d>V/2)d-=V;
     if(Math.abs(d)>.15)toca((p+d+T)%T);
   });
-  son.hidden=false;pinta();intenta();
+  crea();son.hidden=false;pinta();intenta();
 }
